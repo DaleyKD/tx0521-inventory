@@ -1,0 +1,13 @@
+/node_modules
+/dist/
+/.next/
+/.vinext/
+/.wrangler/
+.env*
+!.env.example
+.dev.vars
+.neon
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.claude/scheduled_tasks.lock

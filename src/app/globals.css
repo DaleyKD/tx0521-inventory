@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* A self-hosted copy of the font used on tx0521.org and traillifeusa.com. */
+@import "@fontsource-variable/open-sans";
+
+/* Trail Life USA brand colors, used the way tx0521.org uses them:
+   white and cream surfaces, brown headings, red for actions, navy for links. */
+@theme {
+  --font-sans: "Open Sans Variable", Arial, sans-serif;
+
+  --color-red: #ba262d;
+  --color-red-dark: #8f1e24;
+  --color-brown: #876237;
+  --color-brown-dark: #3e2e18;
+  --color-tan: #d8ccb7;
+  --color-navy: #003b59;
+  --color-cream: #faf7f2;
+  --color-ink: #241d15;
+  --color-muted: #6b645a;
+  --color-line: #e9e3d8;
+  --color-field: #8a8175;
+
+  /* A compass needle looking for north. */
+  --animate-seek: seek 1.8s ease-in-out infinite;
+  @keyframes seek {
+    0%, 100% { transform: rotate(-35deg); }
+    35% { transform: rotate(55deg); }
+    65% { transform: rotate(5deg); }
+    85% { transform: rotate(30deg); }
+  }
+}
+
+@layer base {
+  body { @apply bg-cream font-sans text-ink antialiased; }
+  h1, h2 { @apply font-extrabold text-brown-dark; }
+  :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; }
+  input, select {
+    @apply rounded border border-field bg-white px-3 py-2 text-base text-ink sm:text-sm;
+  }
+  input[type="checkbox"] { accent-color: var(--color-red); }
+  /* No spinner arrows: they crowd the small number boxes. */
+  input[type="number"] { appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded bg-red px-5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-red-dark disabled:opacity-60;
+  }
+  .button-quiet {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded border border-field bg-white px-4 text-xs font-bold uppercase tracking-wider text-brown-dark transition-colors hover:bg-cream;
+  }
+  .card { @apply rounded-md border border-line bg-white shadow-sm; }
+  .label { @apply block text-sm font-bold text-brown-dark; }
+}
