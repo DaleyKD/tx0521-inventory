@@ -19,6 +19,7 @@ The TX-0521 awards inventory. See [README.md](README.md) for the stack, roles, s
 
 - This repo is public. No inventory data, member emails, youth names or secrets in it.
 - Local work uses the Neon `development` branch, never `main`.
+- Reach Neon through the `neon-tx0521` MCP server ([.mcp.json](.mcp.json)), signed in as the troop's Neon account.
 - Never migrate production by hand. The deploy does it, while the old version is still serving, so a migration must not break that version.
 
 ## UI
