@@ -7,8 +7,9 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "wrangler dev --config dist/server/wrangler.json",
-    "deploy": "vite build && wrangler deploy --config dist/server/wrangler.json",
+    "deploy": "tsx scripts/deploy.ts",
     "lint": "eslint .",
+    "test": "vitest run",
     "typecheck": "vinext typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -43,6 +44,7 @@
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vite": "^8.4.2",
+    "vitest": "^5.1.2",
     "wrangler": "^4.173.1"
   }
 }
