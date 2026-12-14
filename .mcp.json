@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "neon-tx0521": {
+      "type": "http",
+      "url": "https://mcp.neon.tech/mcp?projectId=still-king-46812605"
+    }
+  }
+}
