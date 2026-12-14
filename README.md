@@ -42,6 +42,19 @@ Merging to `main` deploys. Cloudflare Workers Builds runs `npm run deploy`, whic
 - [ ] Cloudflare: `wrangler secret put` for each value in `.env.example`
 - [ ] Check that pages stay within the free plan's CPU limit
 
+## Backups
+
+Every Sunday at 09:00 UTC the Worker saves the whole inventory, including members, to the private R2 bucket `tx0521-inventory-backups` as `inventory/<date>.json`. Neon itself only keeps about 6 hours of history.
+
+To restore, download a backup into `backups/` (never commit it) and load it:
+
+```
+npx wrangler r2 object get tx0521-inventory-backups/inventory/2026-12-20.json --file backups/2026-12-20.json --remote
+npm run db:restore -- backups/2026-12-20.json --replace
+```
+
+That restores into the database in `.env.local` (development). For production, set `DATABASE_URL` to the `main` branch's connection string first. `--replace` overwrites everything there.
+
 ## The data
 
 The inventory lives only in Neon, never in this repo. A new Neon branch of production starts with a copy of it.
