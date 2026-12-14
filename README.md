@@ -32,15 +32,13 @@ Every pull request runs typecheck, lint, tests, a build, a dry-run deploy, and t
 
 Merging to `main` deploys. Cloudflare Workers Builds runs `npm run deploy`, which migrates the production database, builds, and deploys to https://inventory.tx0521.org ([scripts/deploy.ts](scripts/deploy.ts)). The old version keeps serving while this runs, so a migration must not break it. Never migrate production by hand.
 
-## First-time setup (not done yet)
+## Production
 
-- [ ] GitHub: protect `main` (pull request and passing checks required)
-- [ ] Neon Auth, `main` branch: add an email service (SMTP) for the codes
-- [ ] Neon Auth, `main` branch: trust `https://inventory.tx0521.org` and turn "Allow Localhost" off
-- [ ] Cloudflare: connect the repo to Workers Builds. Production branch `main`, no build command, deploy command `npm run deploy`, other branches off
-- [ ] Cloudflare: build variable `DATABASE_URL` (production), stored as a secret
-- [ ] Cloudflare: `wrangler secret put` for each value in `.env.example`
-- [ ] Check that pages stay within the free plan's CPU limit
+- Site: https://inventory.tx0521.org, deployed by Cloudflare Workers Builds (production branch `main`, deploy command `npm run deploy`)
+- `DATABASE_URL` is set twice in Cloudflare: as a build variable (for migrations) and as a Worker secret. `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` are Worker secrets
+- Sign-in codes come from `codes@mail.tx0521.org` through the troop's Resend account (100 emails a day on the free plan), set up in Neon Auth
+- Neon, Resend and the site's email address belong to the troop's accounts, not anyone's personal work
+- Not checked yet: CPU time against the free plan's limit. Error 1102 is the sign of going over
 
 ## Backups
 
