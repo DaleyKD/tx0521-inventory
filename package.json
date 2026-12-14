@@ -13,6 +13,7 @@
     "typecheck": "vinext typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:restore": "tsx scripts/restore.ts",
     "admin:add": "tsx scripts/add-admin.ts"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.2",
+    "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
